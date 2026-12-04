@@ -1,0 +1,38 @@
+# Локальный запуск всего проекта: docker compose up --build
+# Требуется засиденная база (npm run fetch-data && npm run seed) — см. README.
+services:
+  ai:
+    build: ./ai-service
+    restart: unless-stopped
+    volumes:
+      - hf-cache:/models/hf        # кэш модели multilingual-e5-small (~500 МБ)
+    environment:
+      - EMBEDDINGS_MODEL=intfloat/multilingual-e5-small
+    expose:
+      - "8001"
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - ai
+    environment:
+      - EMBEDDINGS_PROVIDER=http
+      - EMBEDDINGS_URL=http://ai:8001
+      - RATE_LIMIT_AI_PER_MIN=30
+    expose:
+      - "3000"
+
+  nginx:
+    # Конфиг печётся в образ (deploy/nginx/default.conf) — стек самодостаточен
+    # и работает даже с удалённым docker-демоном (DOCKER_HOST), где
+    # файловые bind-маунты хоста недоступны.
+    build: ./deploy/nginx
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "8080:80"
+
+volumes:
+  hf-cache:
