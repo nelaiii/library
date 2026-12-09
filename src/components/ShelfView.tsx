@@ -7,7 +7,7 @@
 
 import Link from 'next/link';
 import { useCallback, useMemo, useState } from 'react';
-
+import { removeLocalProgress } from '@/lib/client/storage';
 import Cover from './Cover';
 import {
   ApiError,
@@ -66,19 +66,19 @@ export default function ShelfView() {
     for (const item of progress) {
       if (seen.has(item.bookId)) continue;
       result.push({
-        bookId: item.bookId,
-        title: `Книга № ${item.bookId}`,
-        authors: [],
-        language: 'ru',
-        coverUrl: null,
-        createdAt: item.updatedAt,
-        progressPercent: item.percent,
-        progressPage: item.page,
-        pageCount: item.totalPages,
-        percent: Math.round(item.percent),
-        page: item.page,
-        totalPages: item.totalPages,
-      });
+      bookId: item.bookId,
+      title: item.title ?? `Книга № ${item.bookId}`,
+      authors: item.authors ?? [],
+      language: item.language ?? 'ru',
+      coverUrl: item.coverUrl ?? null,
+      createdAt: item.updatedAt,
+      progressPercent: item.percent,
+      progressPage: item.page,
+      pageCount: item.totalPages,
+      percent: Math.round(item.percent),
+      page: item.page,
+      totalPages: item.totalPages,
+    });
     }
     return result.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }, [data]);
@@ -92,6 +92,7 @@ export default function ShelfView() {
       setHidden((prev) => [...prev, bookId]); // оптимистично
       try {
         await removeBookmark(bookId);
+        removeLocalProgress(bookId);
         reload();
       } catch (err) {
         setHidden((prev) => prev.filter((id) => id !== bookId)); // откат

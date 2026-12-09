@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   applicationName: 'Читальня',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'Читальня — библиотека общественного достояния',
-    template: '%s — Читальня',
-  },
-  description:
-    'Электронная библиотека книг из общественного достояния: каталог, читалка, умный поиск по смыслу и рекомендации похожих книг.',
-  manifest: '/manifest.webmanifest',
+  default: 'Читальня — классическая литература онлайн',
+  template: '%s — Читальня',
+},
+description:
+  'Каталог классических произведений: поиск по автору и названию, чтение онлайн, сохранение прогресса и подбор похожих книг.',
+manifest: '/manifest.webmanifest',
   icons: {
     icon: [
       { url: '/icons/icon-192.svg', sizes: '192x192', type: 'image/svg+xml' },
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
     apple: [{ url: '/icons/icon-192.svg', sizes: '192x192', type: 'image/svg+xml' }],
   },
   openGraph: {
-    type: 'website',
-    siteName: 'Читальня',
-    title: 'Читальня — библиотека общественного достояния',
-    description:
-      'Читайте классику из общественного достояния: каталог, закладки, читалка с настройками и поиск по смыслу.',
-  },
+  type: 'website',
+  siteName: 'Читальня',
+  title: 'Читальня - классическая литература онлайн',
+  description:
+    'Находите классические произведения, читайте их в браузере и открывайте похожие книги.',
+},
 };
 
 export const viewport: Viewport = {

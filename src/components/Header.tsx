@@ -37,7 +37,7 @@ export default function Header() {
           </span>
           <span className={styles.logoText}>
             <span className={styles.logoTitle}>Читальня</span>
-            <span className={styles.logoSubtitle}>библиотека общественного достояния</span>
+            <span className={styles.logoSubtitle}>классическая литература онлайн</span>
           </span>
         </Link>
 

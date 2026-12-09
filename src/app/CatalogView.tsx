@@ -113,11 +113,10 @@ export default function CatalogView({ stats }: { stats: CatalogStats }) {
     <>
       {/* --- Hero --- */}
       <section className={styles.hero}>
-        <h1 className={styles.heroTitle}>Библиотека общественного достояния</h1>
+        <h1 className={styles.heroTitle}>Классическая литература онлайн</h1>
         <p className={styles.heroText}>
-          Классика мировой литературы — бесплатно и без ограничений. Каталог, удобная
-          читалка с настройками, личная полка и поиск по смыслу: опишите, что хотите
-          почитать, и ИИ подберёт книги.
+          Каталог произведений разных стран и эпох. Ищите книги по названию
+  и автору, читайте их в браузере и находите похожие произведения.
         </p>
         <dl className={styles.stats}>
           <div className={styles.stat}>

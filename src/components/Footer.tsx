@@ -1,3 +1,4 @@
+
 /**
  * Подвал сайта.
  */
@@ -11,25 +12,9 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p className={styles.about}>
-          <span className={styles.name}>Читальня</span> — электронная библиотека книг из
-          общественного достояния. Курсовой проект по курсу «Интернет-программирование»,
-          тема 13.
+          <span className={styles.name}>Читальня</span> — классическая литература онлайн.
         </p>
-        <p className={styles.sources}>
-          Источники данных:{' '}
-          <a href="https://www.gutenberg.org" rel="noopener noreferrer" target="_blank">
-            Project Gutenberg
-          </a>
-          {' · '}
-          <a
-            href="https://aleph.gutenberg.org"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            зеркало aleph
-          </a>
-          . Все книги — Public Domain.
-        </p>
+
         <nav className={styles.links} aria-label="Навигация в подвале">
           <Link href="/">Каталог</Link>
           <Link href="/shelf">Моя полка</Link>
