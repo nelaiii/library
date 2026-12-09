@@ -354,13 +354,25 @@ export function addBookmark(token: string, bookId: number): BookmarkMutation {
 }
 
 /** Снять закладку. true — если реально удалили. */
+
+/** Убрать книгу с полки: удалить закладку и прогресс чтения. */
 export function removeBookmark(token: string, bookId: number): boolean {
-  const res = stmt(
+  const bookmarkResult = stmt(
     'bookmark:delete',
     'DELETE FROM bookmarks WHERE token = ? AND book_id = ?',
   ).run(token, bookId);
-  return Number(res.changes) > 0;
+
+  const progressResult = stmt(
+    'progress:delete-from-shelf',
+    'DELETE FROM reading_progress WHERE token = ? AND book_id = ?',
+  ).run(token, bookId);
+
+  return (
+    Number(bookmarkResult.changes) > 0 ||
+    Number(progressResult.changes) > 0
+  );
 }
+
 
 /** Закладки пользователя с метаданными книг и прогрессом чтения. */
 export function listBookmarks(token: string): BookmarkItem[] {
@@ -426,16 +438,21 @@ export function setProgress(token: string, bookId: number, page: number): SetPro
 export function getProgress(token: string): ProgressItem[] {
   const rows = stmt(
     'progress:list',
-    `SELECT rp.book_id, rp.page, rp.updated_at, b.page_count
-     FROM reading_progress rp
-     JOIN books b ON b.id = rp.book_id
-     WHERE rp.token = ?
-     ORDER BY rp.updated_at DESC, rp.book_id ASC`,
+    `SELECT rp.book_id, rp.page, rp.updated_at, b.page_count,
+        b.title, b.authors, b.language, b.cover_url
+ FROM reading_progress rp
+ JOIN books b ON b.id = rp.book_id
+ WHERE rp.token = ?
+ ORDER BY rp.updated_at DESC, rp.book_id ASC`,
   ).all(token) as Array<{
     book_id: number;
     page: number;
     updated_at: string;
     page_count: number;
+    title: string;
+    authors: string;
+    language: string;
+    cover_url: string | null;
   }>;
 
   return rows.map((r) => ({
@@ -444,6 +461,10 @@ export function getProgress(token: string): ProgressItem[] {
     totalPages: r.page_count ?? 0,
     percent: progressPercent(r.page, r.page_count) ?? 0,
     updatedAt: sqlTsToIso(r.updated_at),
+    title: r.title,
+    authors: parseJsonArray<Author>(r.authors),
+    language: normLang(r.language),
+    coverUrl: r.cover_url ?? null,
   }));
 }
 

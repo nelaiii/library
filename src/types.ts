@@ -98,6 +98,11 @@ export interface ProgressItem {
   totalPages: number;
   percent: number;
   updatedAt: string;
+
+  title?: string;
+  authors?: Author[];
+  language?: 'ru' | 'en';
+  coverUrl?: string | null;
 }
 
 export interface BooksListResponse {

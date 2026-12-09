@@ -305,11 +305,12 @@ describe('bookmarks', () => {
     expect(db.listBookmarks('tok-b').length).toBe(1); // только 102
   });
 
-  it('remove: true один раз, потом false', () => {
-    expect(db.removeBookmark('tok-a', 101)).toBe(true);
-    expect(db.removeBookmark('tok-a', 101)).toBe(false);
-    expect(db.listBookmarks('tok-a')).toEqual([]);
-  });
+  it('remove: удаляет закладку и прогресс чтения', () => {
+  expect(db.removeBookmark('tok-a', 101)).toBe(true);
+  expect(db.removeBookmark('tok-a', 101)).toBe(false);
+  expect(db.listBookmarks('tok-a')).toEqual([]);
+  expect(db.getProgress('tok-a')).toEqual([]);
+});
 });
 
 /* ---------- прогресс чтения ---------- */
@@ -338,6 +339,10 @@ describe('reading progress', () => {
     expect(items[1]!.totalPages).toBe(3);
     expect(items[1]!.percent).toBe(33); // 1/3
     expect(items[1]!.updatedAt).toBeTruthy();
+    expect(items[1]!.title).toBe('Война и мир');
+    expect(items[1]!.authors?.[0]?.name).toBe('Толстой, Лев Николаевич');
+    expect(items[1]!.language).toBe('ru');
+    expect(items[1]!.coverUrl).toBe('/covers/101.jpg');
   });
 
   it('разные токены не видят чужой прогресс', () => {
