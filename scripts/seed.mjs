@@ -20,6 +20,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'data');
 const DB_PATH = process.env.LIBRARY_DB || path.join(DATA, 'library.db');
 const BOOKS_JSON = path.join(DATA, 'books.json');
+const RUSSIAN_BOOKS_JSON = path.join(DATA, 'russian-books.json');
 const TEXTS = path.join(DATA, 'texts');
 
 const PAGE_CHARS = 1800;      // целевой размер страницы читалки
@@ -162,11 +163,25 @@ db.exec(`
 `);
 
 const books = JSON.parse(fs.readFileSync(BOOKS_JSON, 'utf-8'));
+
+if (fs.existsSync(RUSSIAN_BOOKS_JSON)) {
+  const russianBooks = JSON.parse(
+    fs.readFileSync(RUSSIAN_BOOKS_JSON, 'utf-8')
+  );
+
+  const existingIds = new Set(books.map(book => book.id));
+
+  for (const book of russianBooks) {
+    if (!existingIds.has(book.id)) {
+      books.push(book);
+      existingIds.add(book.id);
+    }
+  }
+}
 console.log(`Сид ${books.length} книг из ${BOOKS_JSON}`);
 
-db.exec('DELETE FROM books');
 const insert = db.prepare(`
-  INSERT INTO books (id, title, authors, language, genres, subjects, description,
+  INSERT OR IGNORE INTO books (id, title, authors, language, genres, subjects, description,
                      issued, downloads, cover_url, char_count, page_count, page_offsets, text_body)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
@@ -180,7 +195,9 @@ for (const b of books) {
   }
   const raw = fs.readFileSync(textPath, 'utf-8');
   const body = normalizeParagraphs(stripPgMarkup(raw));
-  if (body.length < 3000) {
+  const minLength = b.language === 'ru' ? 1000 : 3000;
+
+if (body.length < minLength) {
     console.warn(`  ✗ пустой/короткий текст: ${b.id} «${b.title}» (${body.length})`);
     continue;
   }

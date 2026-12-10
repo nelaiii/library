@@ -12,7 +12,9 @@
     "reindex": "node scripts/reindex.mjs",
     "evaluate": "node scripts/run-eval.mjs",
     "test": "vitest run",
+    "fetch-russian": "node scripts/fetch-russian-books.mjs",
     "test:watch": "vitest"
+    
   },
   "dependencies": {
     "next": "15.5.4",

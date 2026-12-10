@@ -8,3 +8,9 @@ allowBuilds:
   sharp: true
   '@tailwindcss/oxide': true
   unrs-resolver: true
+fetchRetries: 5
+fetchRetryFactor: 2
+fetchRetryMintimeout: 15000
+fetchRetryMaxtimeout: 120000
+fetchTimeout: 300000
+networkConcurrency: 2
