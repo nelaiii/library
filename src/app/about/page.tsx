@@ -7,7 +7,7 @@ import styles from './about.module.css';
 export const metadata: Metadata = {
   title: 'О проекте',
   description:
-    'Читальня — электронная библиотека книг из общественного достояния: источники данных, как работает семантический поиск, технологический стек.',
+    'Читальня — электронная библиотека книг: источники данных, как работает семантический поиск, технологический стек.',
 };
 
 /** «33 000» — детерминированно. */
@@ -24,10 +24,9 @@ export default function AboutPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>О проекте «Читальня»</h1>
         <p className={styles.lead}>
-          «Читальня» — электронная библиотека книг из общественного достояния.
-          Курсовой проект по курсу «Интернет-программирование», тема 13. Всё
-          содержимое бесплатно, без рекламы и ограничений: классика принадлежит
-          всем.
+          «Читальня» — электронная библиотека книг.
+          Здесь можно находить произведения по названию и автору, читать
+  книги онлайн, сохранять прогресс и открывать похожие произведения.
         </p>
       </header>
 
@@ -81,29 +80,28 @@ export default function AboutPage() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Источники данных</h2>
         <p>
-          Все книги и метаданные взяты из{' '}
+          Основная часть каталога и метаданных загружается из{' '}
           <a href="https://www.gutenberg.org" rel="noopener noreferrer" target="_blank">
             Project Gutenberg
-          </a>{' '}
-          — старейшей цифровой библиотеки мира. Мы используем{' '}
+          </a>. Для получения метаданных используется{' '}
           <a
             href="https://www.gutenberg.org/ebooks/offline_catalogs"
             rel="noopener noreferrer"
             target="_blank"
           >
             официальный каталог Project Gutenberg
-          </a>{' '}
-          для метаданных и{' '}
+          </a>, а для полных текстов —{' '}
           <a href="https://aleph.gutenberg.org" rel="noopener noreferrer" target="_blank">
             зеркало aleph.gutenberg.org
-          </a>{' '}
-          для полных текстов.
+          </a>.
         </p>
         <p>
-          Все произведения находятся в{' '}
-          <strong>общественном достоянии (Public Domain)</strong> в США; русские
-          тексты представлены переводами и изданиями, не ограниченными авторским
-          правом.
+          В каталоге также есть 29 дополнительных русскоязычных произведений из{' '}
+          <a href="https://ru.wikisource.org" rel="noopener noreferrer" target="_blank">
+            Викитеки
+          </a>. Для них в данных сохранены ссылки на исходные страницы и примечания
+          о правах. Статус конкретного произведения и издания необходимо проверять
+          по первоисточнику и с учётом страны распространения.
         </p>
       </section>
 
@@ -162,7 +160,7 @@ export default function AboutPage() {
           </li>
           <li>
             <strong>Инфраструктура:</strong> Docker + Nginx, данные Project
-            Gutenberg.
+            Gutenberg и Викитеки.
           </li>
         </ul>
       </section>
