@@ -25,3 +25,8 @@ __pycache__/
 ai-service/wheels/*.whl
 .npmrc
 deploy/certbot/
+
+# Локальные базы и резервные копии
+data/*.db
+data/*.db-*
+data/*.bak

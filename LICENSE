@@ -22,6 +22,7 @@ SOFTWARE.
 
 ---
 
-Данные: тексты и обложки — Project Gutenberg (www.gutenberg.org), лицензия
-Project Gutenberg License (public domain в США). Модель intfloat/multilingual-e5-small —
-Apache-2.0. Композиция проекта и исходный код — MIT.
+Данные: основная часть текстов и метаданных — Project Gutenberg (www.gutenberg.org);
+дополнительные русскоязычные произведения — Викитека (ru.wikisource.org), ссылки
+и примечания о правах указаны в data/russian-books.json. Модель
+intfloat/multilingual-e5-small — Apache-2.0. Композиция проекта и исходный код — MIT.

@@ -3,9 +3,9 @@
 **Электронная библиотека книг из общественного достояния** — курсовой проект по курсу
 «Интернет-программирование» (ИВТ, тема 13).
 
-«Читальня» — это лёгкий сайт-библиотека классики: **85 книг** Project Gutenberg
-(81 английская и 4 русские), **~31 910 страниц** текста, которые можно читать прямо
-в браузере — бесплатно, без регистрации и без рекламы.
+«Читальня» — это сайт-библиотека классической литературы: **115 книг**
+(81 англоязычная и 34 русскоязычные), **33 825 страниц** текста, которые можно
+читать прямо в браузере — бесплатно, без регистрации и без рекламы.
 
 [Быстрый старт](#быстрый-локальный-запуск) · [Docker](#запуск-через-docker) ·
 [Архитектура](#архитектура) · [Скрипты](#npm-скрипты) ·
@@ -45,10 +45,10 @@ npm install -g pnpm@12.18.0 && pnpm install --frozen-lockfile   # по локф�
 # дефолтный registry.npmjs.org. Corepack не читает .npmrc и может падать на
 # TLS-прокси — поэтому pnpm проще поставить через npm.
 
-# 1. Данные: каталог Project Gutenberg → тексты, обложки, SQLite
-npm run fetch-data         # каталог скачает сам (зеркала: aleph → pglaf → gutenberg.org)
-                           # → data/books.json, data/texts/, public/covers/
-npm run seed               # → data/library.db (85 книг)
+# 1. Данные: каталог Project Gutenberg и дополнительная подборка с Викитеки
+npm run fetch-data         # каталог PG, тексты и обложки → data/books.json, data/texts/, public/covers/
+npm run fetch-russian      # 29 дополнительных русских произведений → data/russian-books.json и data/texts/
+npm run seed               # → data/library.db (115 книг)
 
 # 2. (опционально) ИИ: отдельный сервис эмбеддингов
 #    Подробная инструкция — ai-service/README.md (venv, torch CPU, uvicorn)
@@ -94,7 +94,7 @@ volume `hf-cache`), `web` (Next.js standalone, non-root) и `nginx`
    │  HTML/JSON
    ▼
 Next.js 15 (SSG + API routes) ──── SQLite (node:sqlite, WAL)
-   │  страницы книг — статика (85 шт.)       books / bookmarks / reading_progress
+   │  страницы книг — статика (115 шт.)       books / bookmarks / reading_progress
    │  каталог, полка, ИИ-блоки — API          эмбеддинги — BLOB Float32Array(384)
    ▼
 ai-service (FastAPI + sentence-transformers, CPU)
@@ -117,8 +117,9 @@ ai-service (FastAPI + sentence-transformers, CPU)
 | `npm run build` | production-сборка (SSG страниц книг из SQLite) |
 | `npm start` | запуск собранного приложения (`next start`) |
 | `npm test` | unit-тесты (vitest): БД, рекомендации, rate-limit — 48 тестов |
-| `npm run fetch-data` | загрузка книг PG: `data/books.json`, тексты, обложки |
-| `npm run seed` | создание и наполнение `data/library.db` (идемпотентен) |
+| `npm run fetch-data` | загрузка каталога Project Gutenberg, текстов и обложек |
+| `npm run fetch-russian` | загрузка дополнительной русскоязычной подборки с Викитеки |
+| `npm run seed` | создание и наполнение `data/library.db` (115 книг, идемпотентен) |
 | `npm run reindex` | вычисление эмбеддингов всех книг через ai-service (`--force` — пересчитать) |
 | `npm run evaluate` | оценка качества ИИ (19 кейсов) → отчёт `docs/оценка-ИИ.md` |
 
@@ -142,9 +143,15 @@ ai-service (FastAPI + sentence-transformers, CPU)
 
 ## Кредиты
 
-- **[Project Gutenberg](https://www.gutenberg.org)** — источник всех книг и
-  метаданных (каталог PG и зеркало [aleph.gutenberg.org](https://aleph.gutenberg.org)).
-  Все тексты — общественное достояние (Public Domain).
+- **[Project Gutenberg](https://www.gutenberg.org)** — источник основной части
+  каталога, метаданных и текстов; используются официальный каталог PG и зеркало
+  [aleph.gutenberg.org](https://aleph.gutenberg.org).
+- **[Викитека](https://ru.wikisource.org)** — источник 29 дополнительных
+  русскоязычных произведений. Ссылки на исходные страницы и примечания о правах
+  сохранены в `data/russian-books.json`; статус конкретного издания следует
+  проверять по источнику.
+- **Исходная версия приложения** — [eremanikita/library](https://github.com/eremanikita/library).
+  Текущая версия подготовлена как самостоятельный репозиторий; история дальнейших изменений ведётся отдельно. Исходная версия и её авторство указаны по ссылке.
 - **[intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)**
   — модель эмбеддингов, лицензия Apache-2.0; запускается через
   [sentence-transformers](https://www.sbert.net) на CPU.
